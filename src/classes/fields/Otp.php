@@ -92,6 +92,33 @@ class Otp extends Textfield
                     value += $('#{$id}_' + i).val();
                 }
                 $('#{$id}').val(value);
+
+                var thisIndex = parseInt($(this).attr('id').split('_').pop());
+                if ((thisIndex+1) == ".$this->otp_length." && value.length == ".$this->otp_length.") {
+                    /* focus on next form field */
+                    const focusableSelector = 'input, select, textarea, button';
+
+                    const getNextFormElement = function(\$current) {
+                        const \$all = \$(focusableSelector);
+                        const currentIndex = \$all.index(\$current);
+
+                        if (currentIndex === -1) {
+                            return \$();
+                        }
+
+                        return \$all.slice(currentIndex + 1).filter(function () {
+                            const \$el = $(this);
+                            return !\$el.is(':disabled, [type=\"hidden\"]') && \$el.is(':visible');
+                        }).first();
+                    };
+
+                    var nextField = getNextFormElement($(this));
+                    if (nextField.length) {
+                        nextField.focus();
+                    }
+                }
+            }).on('focus', function() {
+                $(this).select();
             });
         ");
 
